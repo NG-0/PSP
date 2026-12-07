@@ -1,0 +1,16 @@
+flowchart LR
+    User["Naudotojas"]
+    API["ApiServer"]
+    Guard["TenantAccessGuard"]
+    Repo["TenantProjectRepository"]
+    Engine["AiPertCalculationEngine"]
+    Coeff["CoefficientProvider / CoefficientConfig"]
+
+    User -->|"1. GET /estimate + auth antraštės"| API
+    API -->|"2. AuthContext, 'FreelancerBeta'"| Guard
+    Guard -->|"3. Patvirtinta prieiga"| API
+    API -->|"4. getTasks, getRate, getConfig ('FreelancerBeta')"| Repo
+    Repo -->|"5. List<Task>, rate, TenantConfig"| Engine
+    Coeff -->|"6. S ir R pagal TaskType ir AiLevel"| Engine
+    Engine -->|"7. EstimationResult"| API
+    API -->|"8. HTTP 200 JSON"| User

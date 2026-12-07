@@ -11,7 +11,8 @@ enum TaskType {
 enum AiLevel {
     HIGH,
     MEDIUM,
-    NONE
+    NONE,
+    AGENTIC
 }
 
 class Task {
